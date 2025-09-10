@@ -1,14 +1,35 @@
 import React from 'react';
 
-const Analytics = () => {
-  const analyticsData = [
+interface AnalyticsData {
+  metric: string;
+  value: string;
+  trend: 'up' | 'down';
+  change: string;
+  color: string;
+}
+
+interface TopPage {
+  page: string;
+  views: string;
+  percentage: string;
+}
+
+interface TrafficSource {
+  source: string;
+  visitors: string;
+  percentage: string;
+  color: string;
+}
+
+const Analytics: React.FC = () => {
+  const analyticsData: AnalyticsData[] = [
     { metric: 'Page Views', value: '2,847,392', trend: 'up', change: '12.5%', color: 'primary' },
     { metric: 'Unique Visitors', value: '428,567', trend: 'up', change: '8.2%', color: 'success' },
     { metric: 'Bounce Rate', value: '42.3%', trend: 'down', change: '5.1%', color: 'warning' },
     { metric: 'Conversion Rate', value: '3.8%', trend: 'up', change: '2.4%', color: 'info' }
   ];
 
-  const topPages = [
+  const topPages: TopPage[] = [
     { page: '/dashboard', views: '145,230', percentage: '15.2%' },
     { page: '/products', views: '98,456', percentage: '10.3%' },
     { page: '/analytics', views: '76,234', percentage: '8.0%' },
@@ -16,7 +37,7 @@ const Analytics = () => {
     { page: '/users', views: '43,210', percentage: '4.5%' }
   ];
 
-  const trafficSources = [
+  const trafficSources: TrafficSource[] = [
     { source: 'Direct Traffic', visitors: '245,678', percentage: '35.2%', color: 'primary' },
     { source: 'Search Engines', visitors: '189,432', percentage: '27.1%', color: 'success' },
     { source: 'Social Media', visitors: '123,456', percentage: '17.7%', color: 'info' },

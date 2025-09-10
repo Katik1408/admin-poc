@@ -1,0 +1,333 @@
+@import 'themes';
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  @include theme-transition;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+// Sidebar Styles
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  z-index: 1040;
+  transition: all 0.3s;
+  background-color: var(--sidebar-bg);
+  box-shadow: 2px 0 4px var(--card-shadow);
+  @include theme-transition;
+
+  &.collapsed {
+    width: 80px !important;
+  }
+
+  &.expanded {
+    width: 280px !important;
+  }
+}
+
+.sidebar-header {
+  padding: 20px;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  @include theme-transition;
+}
+
+.sidebar-logo {
+  font-weight: bold;
+  font-size: 1.5rem;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  @include theme-transition;
+}
+
+.sidebar-toggle {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: var(--sidebar-text);
+  padding: 5px;
+  @include theme-transition;
+
+  &:hover {
+    color: var(--text-primary);
+  }
+}
+
+.sidebar-nav {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.nav-item {
+  margin: 0;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  padding: 12px 20px;
+  color: var(--sidebar-text);
+  text-decoration: none;
+  border: none;
+  background: none;
+  width: 100%;
+  text-align: left;
+  @include theme-transition;
+
+  &:hover {
+    background-color: var(--sidebar-hover);
+    color: var(--text-primary);
+  }
+
+  &.active {
+    background-color: var(--sidebar-active);
+    color: var(--sidebar-active-text);
+  }
+
+  i {
+    margin-right: 12px;
+    width: 20px;
+    text-align: center;
+    font-size: 1.1rem;
+  }
+}
+
+.nav-text {
+  white-space: nowrap;
+  overflow: hidden;
+  transition: opacity 0.3s;
+}
+
+.sidebar.collapsed .nav-text {
+  opacity: 0;
+  width: 0;
+}
+
+.sidebar.collapsed .sidebar-logo {
+  opacity: 0;
+  width: 0;
+}
+
+.main-content {
+  padding: 20px;
+  background-color: var(--bg-primary);
+  min-height: 100vh;
+  @include theme-transition;
+
+  &.sidebar-expanded {
+    margin-left: 280px;
+  }
+
+  &.sidebar-collapsed {
+    margin-left: 80px;
+  }
+}
+
+// Page Header
+.page-header {
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 20px;
+  margin-bottom: 30px;
+  @include theme-transition;
+}
+
+.page-title {
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+  @include theme-transition;
+}
+
+// Cards
+.card {
+  @include card-theme;
+  
+  &.stats-card {
+    transition: transform 0.2s, background-color 0.3s ease, border-color 0.3s ease;
+
+    &:hover {
+      transform: translateY(-2px);
+    }
+  }
+}
+
+.card-header {
+  background-color: var(--card-bg) !important;
+  border-bottom: 1px solid var(--border-light);
+  @include theme-transition;
+}
+
+.card-body {
+  background-color: var(--card-bg);
+  @include theme-transition;
+}
+
+// Form Controls
+.form-control {
+  background-color: var(--input-bg);
+  border-color: var(--input-border);
+  color: var(--text-primary);
+  @include theme-transition;
+
+  &:focus {
+    background-color: var(--input-bg);
+    border-color: var(--input-focus);
+    color: var(--text-primary);
+    box-shadow: 0 0 0 0.2rem rgba(var(--primary-color), 0.25);
+  }
+
+  &::placeholder {
+    color: var(--text-muted);
+  }
+}
+
+.form-select {
+  background-color: var(--input-bg);
+  border-color: var(--input-border);
+  color: var(--text-primary);
+  @include theme-transition;
+
+  &:focus {
+    background-color: var(--input-bg);
+    border-color: var(--input-focus);
+    color: var(--text-primary);
+  }
+}
+
+// Buttons
+.btn-primary {
+  @include button-theme(primary);
+}
+
+.btn-outline-primary {
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+  @include theme-transition;
+
+  &:hover {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+  }
+}
+
+// Tables
+.table {
+  color: var(--text-primary);
+  @include theme-transition;
+
+  th {
+    border-color: var(--border-color);
+    color: var(--text-secondary);
+  }
+
+  td {
+    border-color: var(--border-light);
+  }
+
+  &.table-hover tbody tr:hover {
+    background-color: var(--bg-secondary);
+  }
+}
+
+// Alerts
+.alert {
+  border-color: var(--border-color);
+  @include theme-transition;
+}
+
+// List Groups
+.list-group-item {
+  background-color: var(--card-bg);
+  border-color: var(--border-light);
+  color: var(--text-primary);
+  @include theme-transition;
+
+  &.active {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+  }
+
+  &.list-group-item-action:hover {
+    background-color: var(--sidebar-hover);
+  }
+}
+
+// Progress
+.progress {
+  background-color: var(--bg-tertiary);
+  @include theme-transition;
+}
+
+.progress-bar {
+  background-color: var(--primary-color);
+}
+
+// Badges
+.badge {
+  &.bg-primary {
+    background-color: var(--primary-color) !important;
+  }
+  
+  &.bg-success {
+    background-color: var(--success-color) !important;
+  }
+  
+  &.bg-warning {
+    background-color: var(--warning-color) !important;
+  }
+  
+  &.bg-danger {
+    background-color: var(--danger-color) !important;
+  }
+  
+  &.bg-info {
+    background-color: var(--info-color) !important;
+  }
+}
+
+// Text Colors
+.text-muted {
+  color: var(--text-muted) !important;
+}
+
+.text-primary {
+  color: var(--primary-color) !important;
+}
+
+.text-secondary {
+  color: var(--text-secondary) !important;
+}
+
+// Responsive
+@media (max-width: 768px) {
+  .sidebar {
+    transform: translateX(-100%);
+    
+    &.show {
+      transform: translateX(0);
+    }
+  }
+  
+  .main-content {
+    margin-left: 0 !important;
+  }
+}

@@ -1,10 +1,19 @@
 import React from 'react';
-import { NavLink, useLocation } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
 
-const Sidebar = ({ collapsed, onToggle }) => {
-  const location = useLocation();
+interface SidebarProps {
+  collapsed: boolean;
+  onToggle: () => void;
+}
 
-  const navItems = [
+interface NavItem {
+  path: string;
+  icon: string;
+  label: string;
+}
+
+const Sidebar: React.FC<SidebarProps> = ({ collapsed, onToggle }) => {
+  const navItems: NavItem[] = [
     { path: '/dashboard', icon: 'bi-speedometer2', label: 'Dashboard' },
     { path: '/analytics', icon: 'bi-graph-up', label: 'Analytics' },
     { path: '/monitor', icon: 'bi-display', label: 'Monitor' },
@@ -12,7 +21,7 @@ const Sidebar = ({ collapsed, onToggle }) => {
   ];
 
   return (
-    <nav className={`sidebar bg-white ${collapsed ? 'collapsed' : 'expanded'}`}>
+    <nav className={`sidebar ${collapsed ? 'collapsed' : 'expanded'}`}>
       <div className="sidebar-header">
         <div className="sidebar-logo">
           <i className="bi bi-shield-check text-primary me-2"></i>

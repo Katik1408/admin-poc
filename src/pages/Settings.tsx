@@ -1,13 +1,17 @@
 import React, { useState } from 'react';
+import { useTheme } from '../contexts/ThemeContext';
+import { ThemeType, SettingsType } from '../types/theme';
 
-const Settings = () => {
-  const [activeTab, setActiveTab] = useState('general');
-  const [settings, setSettings] = useState({
+const Settings: React.FC = () => {
+  const { theme, setTheme } = useTheme();
+  const [activeTab, setActiveTab] = useState<string>('general');
+  
+  const [settings, setSettings] = useState<SettingsType>({
     siteName: 'AdminPro Console',
     siteDescription: 'Modern React Admin Dashboard',
     timezone: 'UTC',
     language: 'en',
-    theme: 'light',
+    theme: theme,
     emailNotifications: true,
     smsNotifications: false,
     pushNotifications: true,
@@ -23,19 +27,30 @@ const Settings = () => {
     backupRetention: '30'
   });
 
-  const handleSettingChange = (key, value) => {
+  const handleSettingChange = (key: keyof SettingsType, value: any): void => {
     setSettings(prev => ({
       ...prev,
       [key]: value
     }));
+
+    // Handle theme change specifically
+    if (key === 'theme') {
+      setTheme(value as ThemeType);
+    }
   };
 
-  const handleSave = () => {
+  const handleSave = (): void => {
     // Here you would typically save settings to backend
     alert('Settings saved successfully!');
   };
 
-  const tabs = [
+  interface Tab {
+    id: string;
+    label: string;
+    icon: string;
+  }
+
+  const tabs: Tab[] = [
     { id: 'general', label: 'General', icon: 'bi-gear' },
     { id: 'notifications', label: 'Notifications', icon: 'bi-bell' },
     { id: 'security', label: 'Security', icon: 'bi-shield-check' },
@@ -114,7 +129,7 @@ const Settings = () => {
                     <label className="form-label">Site Description</label>
                     <textarea
                       className="form-control"
-                      rows="3"
+                      rows={3}
                       value={settings.siteDescription}
                       onChange={(e) => handleSettingChange('siteDescription', e.target.value)}
                     ></textarea>
@@ -136,16 +151,42 @@ const Settings = () => {
                       </select>
                     </div>
                     <div className="col-md-6 mb-3">
-                      <label className="form-label">Theme</label>
+                      <label className="form-label">
+                        <i className="bi bi-palette me-2"></i>
+                        Theme
+                      </label>
                       <select
                         className="form-select"
-                        value={settings.theme}
-                        onChange={(e) => handleSettingChange('theme', e.target.value)}
+                        value={theme}
+                        onChange={(e) => handleSettingChange('theme', e.target.value as ThemeType)}
                       >
-                        <option value="light">Light</option>
-                        <option value="dark">Dark</option>
-                        <option value="auto">Auto</option>
+                        <option value="light">
+                          <i className="bi bi-sun"></i> Light Mode
+                        </option>
+                        <option value="dark">
+                          <i className="bi bi-moon"></i> Dark Mode  
+                        </option>
+                        <option value="orange">
+                          <i className="bi bi-brightness-high"></i> Orange Theme
+                        </option>
                       </select>
+                      <small className="form-text text-muted">
+                        Choose your preferred color theme. Changes apply instantly.
+                      </small>
+                    </div>
+                  </div>
+
+                  {/* Theme Preview */}
+                  <div className="alert alert-info">
+                    <div className="d-flex align-items-center mb-2">
+                      <i className="bi bi-info-circle me-2"></i>
+                      <strong>Current Theme: {theme.charAt(0).toUpperCase() + theme.slice(1)}</strong>
+                    </div>
+                    <div className="d-flex gap-2">
+                      <div className="badge bg-primary">Primary</div>
+                      <div className="badge bg-success">Success</div>
+                      <div className="badge bg-warning">Warning</div>
+                      <div className="badge bg-danger">Danger</div>
                     </div>
                   </div>
                 </div>

@@ -1,14 +1,28 @@
 import React from 'react';
 
-const Dashboard = () => {
-  const statsData = [
+interface StatData {
+  title: string;
+  value: string;
+  icon: string;
+  color: string;
+  change: string;
+}
+
+interface Activity {
+  action: string;
+  time: string;
+  icon: string;
+}
+
+const Dashboard: React.FC = () => {
+  const statsData: StatData[] = [
     { title: 'Total Users', value: '12,847', icon: 'bi-people', color: 'primary', change: '+12%' },
     { title: 'Revenue', value: '$54,293', icon: 'bi-currency-dollar', color: 'success', change: '+8%' },
     { title: 'Orders', value: '3,241', icon: 'bi-cart', color: 'warning', change: '+23%' },
     { title: 'Performance', value: '98.5%', icon: 'bi-graph-up', color: 'info', change: '+2%' }
   ];
 
-  const recentActivity = [
+  const recentActivity: Activity[] = [
     { action: 'New user registration', time: '2 minutes ago', icon: 'bi-person-plus' },
     { action: 'Order #1234 completed', time: '5 minutes ago', icon: 'bi-check-circle' },
     { action: 'Payment received', time: '10 minutes ago', icon: 'bi-credit-card' },

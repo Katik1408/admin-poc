@@ -6,10 +6,10 @@ import Analytics from './pages/Analytics';
 import Monitor from './pages/Monitor';
 import Settings from './pages/Settings';
 
-function App() {
-  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+const App: React.FC = () => {
+  const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(false);
 
-  const toggleSidebar = () => {
+  const toggleSidebar = (): void => {
     setSidebarCollapsed(!sidebarCollapsed);
   };
 
@@ -32,6 +32,6 @@ function App() {
       </div>
     </Router>
   );
-}
+};
 
 export default App;
