@@ -12,6 +12,12 @@ body {
   @include theme-transition;
 }
 
+// Make icons honor current text color for light/dark themes
+.bi, svg {
+  color: currentColor;
+  fill: currentColor;
+}
+
 code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
@@ -157,6 +163,10 @@ code {
   @include theme-transition;
 }
 
+.page-header .text-muted {
+  color: var(--text-secondary) !important;
+}
+
 // Cards
 .card {
   @include card-theme;
@@ -178,6 +188,7 @@ code {
 
 .card-body {
   background-color: var(--card-bg);
+  color: var(--text-primary);
   @include theme-transition;
 }
 

@@ -24,8 +24,8 @@ const Login: React.FC = () => {
     <div style={styles.container as React.CSSProperties}>
       <div style={styles.card as React.CSSProperties}>
         <div style={{ textAlign: 'center', marginBottom: 16 }}>
-          <h2 style={{ margin: 0 }}>DynamoIQ</h2>
-          <p style={{ margin: '8px 0 0', color: '#6c757d' }}>Sign in to continue</p>
+          <h2 style={{ margin: 0, color: 'var(--text-primary)' }}>DynamoIQ</h2>
+          <p style={{ margin: '8px 0 0', color: 'var(--text-secondary)' }}>Sign in to continue</p>
         </div>
         <form onSubmit={onSubmit}>
           <div style={{ marginBottom: 12 }}>
@@ -60,7 +60,7 @@ const Login: React.FC = () => {
           )}
           <button type="submit" style={styles.button as React.CSSProperties}>Sign In</button>
         </form>
-        <div style={{ marginTop: 16, textAlign: 'center', color: '#6c757d', fontSize: 12 }}>
+        <div style={{ marginTop: 16, textAlign: 'center', color: 'var(--text-secondary)', fontSize: 12 }}>
           Tip: Use admin / admin
         </div>
       </div>
@@ -74,40 +74,42 @@ const styles = {
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
-    background: 'linear-gradient(135deg, #e0e7ff 0%, #f5f5f5 100%)',
+    backgroundColor: 'var(--bg-primary)',
     padding: 16,
   },
   card: {
     width: '100%',
     maxWidth: 380,
-    backgroundColor: '#fff',
+    backgroundColor: 'var(--card-bg)',
     borderRadius: 12,
-    boxShadow: '0 10px 25px rgba(0,0,0,0.08)',
+    boxShadow: '0 10px 25px var(--card-shadow)',
     padding: 24,
-    border: '1px solid #e9ecef',
+    border: '1px solid var(--border-light)',
   },
   label: {
     display: 'block',
     marginBottom: 6,
     fontSize: 13,
-    color: '#495057',
+    color: 'var(--text-secondary)',
     fontWeight: 600,
   },
   input: {
     width: '100%',
     padding: '10px 12px',
     borderRadius: 8,
-    border: '1px solid #ced4da',
+    border: '1px solid var(--input-border)',
     outline: 'none',
     fontSize: 14,
     transition: 'border-color .2s, box-shadow .2s',
+    backgroundColor: 'var(--input-bg)',
+    color: 'var(--text-primary)'
   },
   button: {
     width: '100%',
     marginTop: 12,
     padding: '10px 12px',
-    backgroundColor: '#4f46e5',
-    color: '#fff',
+    backgroundColor: 'var(--primary-color)',
+    color: 'var(--sidebar-active-text)',
     border: 'none',
     borderRadius: 8,
     fontWeight: 600,
@@ -116,9 +118,9 @@ const styles = {
   error: {
     marginTop: 8,
     marginBottom: 8,
-    backgroundColor: '#fff5f5',
-    color: '#e03131',
-    border: '1px solid #ffe3e3',
+    backgroundColor: 'rgba(220,53,69,0.12)',
+    color: 'var(--danger-color)',
+    border: '1px solid rgba(220,53,69,0.35)',
     borderRadius: 8,
     padding: '8px 10px',
     fontSize: 13,
