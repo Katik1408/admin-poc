@@ -25,7 +25,7 @@ const Sidebar: React.FC<SidebarProps> = ({ collapsed, onToggle }) => {
       <div className="sidebar-header">
         <div className="sidebar-logo">
           <i className="bi bi-shield-check text-primary me-2"></i>
-          <span className="nav-text">AdminPro</span>
+          <span className="nav-text">DynamoIQ</span>
         </div>
         <button 
           className="sidebar-toggle"

@@ -1,6 +1,6 @@
 {
-  "short_name": "Admin Console",
-  "name": "React Admin Dashboard",
+  "short_name": "DynamoIQ",
+  "name": "DynamoIQ - React Admin Dashboard",
   "icons": [
     {
       "src": "favicon.ico",
