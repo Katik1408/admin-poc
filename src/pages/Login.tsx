@@ -14,6 +14,12 @@ const Login: React.FC = () => {
     if (username === 'admin' && password === 'admin') {
       localStorage.setItem('auth', 'true');
       localStorage.setItem('username', username);
+      localStorage.setItem('role', 'admin');
+      navigate('/dashboard', { replace: true });
+    } else if (username === 'manager' && password === 'manager') {
+      localStorage.setItem('auth', 'true');
+      localStorage.setItem('username', username);
+      localStorage.setItem('role', 'manager');
       navigate('/dashboard', { replace: true });
     } else {
       setError('Invalid username or password');
@@ -61,7 +67,7 @@ const Login: React.FC = () => {
           <button type="submit" style={styles.button as React.CSSProperties}>Sign In</button>
         </form>
         <div style={{ marginTop: 16, textAlign: 'center', color: 'var(--text-secondary)', fontSize: 12 }}>
-          Tip: Use admin / admin
+          Tip: Use admin/admin or manager/manager
         </div>
       </div>
     </div>

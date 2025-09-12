@@ -12,6 +12,11 @@ const ProtectedRoute: React.FC<{ children: React.ReactElement }> = ({ children }
   return isAuth ? children : <Navigate to="/login" replace />;
 };
 
+const RoleRoute: React.FC<{ children: React.ReactElement; allowed: string[] }>= ({ children, allowed }) => {
+  const role = localStorage.getItem('role') || 'guest';
+  return allowed.includes(role) ? children : <Navigate to="/dashboard" replace />;
+};
+
 const AppShell: React.FC = () => {
   const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(false);
   const location = useLocation();
@@ -34,8 +39,8 @@ const AppShell: React.FC = () => {
           <Route path="/" element={<Navigate to="/dashboard" replace />} />
           <Route path="/login" element={<Login />} />
           <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
-          <Route path="/analytics" element={<ProtectedRoute><Analytics /></ProtectedRoute>} />
-          <Route path="/monitor" element={<ProtectedRoute><Monitor /></ProtectedRoute>} />
+          <Route path="/analytics" element={<ProtectedRoute><RoleRoute allowed={["admin"]}><Analytics /></RoleRoute></ProtectedRoute>} />
+          <Route path="/monitor" element={<ProtectedRoute><RoleRoute allowed={["admin"]}><Monitor /></RoleRoute></ProtectedRoute>} />
           <Route path="/settings" element={<ProtectedRoute><Settings /></ProtectedRoute>} />
         </Routes>
       </main>

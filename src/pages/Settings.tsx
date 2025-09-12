@@ -7,6 +7,7 @@ const Settings: React.FC = () => {
   const { theme, setTheme } = useTheme();
   const [activeTab, setActiveTab] = useState<string>('general');
   const navigate = useNavigate();
+  const role = (typeof window !== 'undefined' ? localStorage.getItem('role') : null) || 'guest';
   
   const [settings, setSettings] = useState<SettingsType>({
     siteName: 'AdminPro Console',
@@ -49,6 +50,7 @@ const Settings: React.FC = () => {
   const handleLogout = (): void => {
     localStorage.removeItem('auth');
     localStorage.removeItem('username');
+    localStorage.removeItem('role');
     navigate('/login', { replace: true });
   };
 
@@ -58,13 +60,16 @@ const Settings: React.FC = () => {
     icon: string;
   }
 
-  const tabs: Tab[] = [
+  const allTabs: Tab[] = [
     { id: 'general', label: 'General', icon: 'bi-gear' },
     { id: 'notifications', label: 'Notifications', icon: 'bi-bell' },
     { id: 'security', label: 'Security', icon: 'bi-shield-check' },
     { id: 'api', label: 'API & System', icon: 'bi-code-slash' },
     { id: 'backup', label: 'Backup', icon: 'bi-cloud-arrow-up' }
   ];
+
+  const allowedTabIds = role === 'manager' ? ['general', 'notifications'] : allTabs.map(t => t.id);
+  const tabs: Tab[] = allTabs.filter(t => allowedTabIds.includes(t.id));
 
   return (
     <div className="settings">
