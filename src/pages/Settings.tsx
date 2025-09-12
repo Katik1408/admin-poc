@@ -10,8 +10,8 @@ const Settings: React.FC = () => {
   const role = (typeof window !== 'undefined' ? localStorage.getItem('role') : null) || 'guest';
   
   const [settings, setSettings] = useState<SettingsType>({
-    siteName: 'AdminPro Console',
-    siteDescription: 'Modern React Admin Dashboard',
+    siteName: 'Dynamo IQ',
+    siteDescription: 'Modern Dashboard Application for managing everything at one place',
     timezone: 'UTC',
     language: 'en',
     theme: theme,
