@@ -1,10 +1,12 @@
 import React, { useState } from 'react';
 import { useTheme } from '../contexts/ThemeContext';
 import { ThemeType, SettingsType } from '../types/theme';
+import { useNavigate } from 'react-router-dom';
 
 const Settings: React.FC = () => {
   const { theme, setTheme } = useTheme();
   const [activeTab, setActiveTab] = useState<string>('general');
+  const navigate = useNavigate();
   
   const [settings, setSettings] = useState<SettingsType>({
     siteName: 'AdminPro Console',
@@ -44,6 +46,12 @@ const Settings: React.FC = () => {
     alert('Settings saved successfully!');
   };
 
+  const handleLogout = (): void => {
+    localStorage.removeItem('auth');
+    localStorage.removeItem('username');
+    navigate('/login', { replace: true });
+  };
+
   interface Tab {
     id: string;
     label: string;
@@ -60,12 +68,18 @@ const Settings: React.FC = () => {
 
   return (
     <div className="settings">
-      <div className="page-header">
-        <h1 className="page-title">
-          <i className="bi bi-gear me-3"></i>
-          Settings
-        </h1>
-        <p className="text-muted">Configure your admin console preferences and system settings.</p>
+      <div className="page-header d-flex justify-content-between align-items-center">
+        <div>
+          <h1 className="page-title">
+            <i className="bi bi-gear me-3"></i>
+            Settings
+          </h1>
+          <p className="text-muted">Configure your admin console preferences and system settings.</p>
+        </div>
+        <button className="btn btn-outline-danger" onClick={handleLogout} title="Logout">
+          <i className="bi bi-box-arrow-right me-2"></i>
+          Logout
+        </button>
       </div>
 
       <div className="row">
